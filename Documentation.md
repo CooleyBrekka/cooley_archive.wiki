@@ -1,5 +1,3 @@
-TODO: no grav attribute for actors, default for nograv, defaults for limb payloads
-
 ## Dependencies and Tools
 ```diff
 - Using gu is required for this datapack to work! Get gu here: 
@@ -25,10 +23,10 @@ Note: Files in the `public/` folder are currently a sample scripted enemy implem
 
 Use this syntax to merge information about the actor into storage. The default values for actors are shown in the command below.
 ```mcfunction
-data modify storage cooley:statue root merge value {Rotation:[0.0f,0.0f],position:"0.5 -60.0 0.5",clothes:"player_head_leather_armor",hands:1,pose:"default"}
+data modify storage cooley:statue root merge value {Rotation:[0.0f,0.0f],position:"0.5 -60.0 0.5",clothes:"player_head_leather_armor",hands:1,pose:"default",actor:-1,NoGravity:0b}
 ```
-- clothes - the actor will run `function cooley:public/clothes/outfits/<clothes>` as itself. This function intended to be designed by the user and should contain `/item` commands that equip the actor. Do not perform calculations here since this command runs an undefined number of times (three, but that's not guaranteed.) See Misc for information on retrieving a player head.
-- hands - if using the optional resource pack, this is the type of custom hand texture the actor uses. See Misc for information on modifying the resource pack.
+- clothes - the actor will run `function cooley:public/clothes/outfits/<clothes>` as itself. This function intended to be designed by the user and should contain `/item` commands that equip the actor. Do not perform calculations here since this command runs an undefined number of times (three, but that's not guaranteed.) See Player Heads for information on retrieving a player head.
+- hands - if using the optional resource pack, this is the type of custom hand texture the actor uses. See Resource Pack for information on modifying the resource pack.
 - pose - the actor will run `function cooley:animation/statue/pose/<pose>` as itself. There are multiple pre-made starting poses, but additional ones may be added. Again, this command runs an undefined number of times.
 
 Once the actor information is merged, request an actor using this function.
@@ -58,22 +56,21 @@ data modify storage cooley:sample root.payload set value {time:8,fsm:"none",lerp
 ```
 - time - how long the animation lasts. `-1` means that this action doesn't end until another action is added to the timeline after it. (For example, an idle state that eventually adds a non-idle action.) Note that actual limb animations should use positive time values and interrupt themselves if they need to exit early. See Other Interface for more information. `-1` by default.
 - fsm - the finite state machine that's attached to this animation. See Finite State Machines for information on scripting. `"none"` by default.
-- lerp - the interpolation algorithm used to smooth out the animation. See Misc for a list. `"linear"` by default.
+- lerp - the interpolation algorithm used to smooth out the animation. See Lerps for a list. `"linear"` by default.
 
 This command will add a limb to our payload. The name of the limb must exactly match one of the limbs in Pose.
 ```mcfunction
 data modify storage cooley:sample root.payload.LeftArm set value {values:[0f,-78f,-70f],type:"absolute"}
 ```
 - values - the rotation components that limbs use. 
-- type - `"absolute"` or `"relative"`. absolute means that the values are the final rotation of the limb, relative means that the values are added to current rotation to determine final rotation.
-No defaults for these yet.
+- type - `"absolute"` or `"relative"`. absolute means that the values are the final rotation of the limb, relative means that the values are added to current rotation to determine final rotation. `"absolute"` by default
 
 This command will add the payload to the timeline.
 ```mcfunction
 function cooley:interface/add_action {storage:"cooley:sample root.payload",timeline:2}
 ```
 - storage - the location of the payload
-- timeline - the timeline to append to. limb positions applied by timelines added later will override limb positions applied by timelines that are added earlier, **regardless of the timeline id**.
+- timeline - the timeline to append to. limb positions applied by timelines added later will override limb positions applied by timelines that are added earlier, **regardless of the timeline id**. This means that if you wish to have an animation in timeline 2 take precedence over an animation in timeline 1 when affecting the same limb, timeline 1 must be added first and timeline 2 after.
 
 ## Finite State Machines
 
@@ -112,8 +109,21 @@ Running `function cooley:public/clothes/player_head` with arguments `{player:<pl
 
 See `cooley:public/clothes/outfits/player_head_leather_armor` for an example of how to do this.
 
+## Resource Pack
 
-here:
-- player heads
-- modifying rp
-- lerps
+Currently, the resource pack has two hand textures, accessible when creating an actor with `hand:1` and `hand:2`. It is possible to add more.
+
+`Armor Stand Scripting Resources [1.21.3]\assets\minecraft\models\item\nautilus_shell.json` -> duplicate the custom model data line and increment the numbers
+
+`Armor Stand Scripting Resources [1.21.3]\assets\minecraft\models\item\nautilus_shell` -> duplicate one of the numbered jsons, change its name to the custom model data number. Inside the json, change the value under `"textures"` to `"item/nautilus_shell/<custom model data number>"`.
+
+Now, either open the new model in Blockbench and paint it there, or go to `Armor Stand Scripting Resources [1.21.3]\assets\minecraft\textures\item\nautilus_shell` and duplicate one of the textures there, changing its name and repainting it.
+
+## Lerps
+
+Animation progress is measured from 0 - 10000 to use cheaper scoreboard operations without losing too much precision. Lerp algorithms can modify this value while still remaining in this range.
+- `linear` - default, does not modify the value
+- `sqrt` - causes the animation to start slowly and accelerate over time
+- `cbrt` - causes the animation to start extremely slowly and accelerate rapidly over time
+- `isqrt` - causes the animation to start quickly and decelerate over time
+- `icbrt` - causes the animation to start extremely quickly and decelerate rapidly over time
