@@ -125,13 +125,15 @@ See `crass:public/clothes/outfits/player_head_leather_armor` for an example of h
 
 ## Resource Pack
 
-Currently, the resource pack has two hand textures, accessible when creating an actor with `hand:1` and `hand:2`. It is possible to add more.
+Currently, the resource pack has six hand textures, accessible when creating an actor with `hand:1`, `hand:2` etc. It is possible to add more.
 
-`Armor Stand Scripting Resources [1.21.3]\assets\minecraft\models\item\nautilus_shell.json` -> duplicate the custom model data line and increment the numbers
+`\assets\minecraft\models\item\nautilus_shell.json` -> duplicate the custom model data line and increment the numbers
 
-`Armor Stand Scripting Resources [1.21.3]\assets\minecraft\models\item\nautilus_shell` -> duplicate one of the numbered jsons, change its name to the custom model data number. Inside the json, change the value under `"textures"` to `"item/nautilus_shell/<custom model data number>"`.
+`\assets\minecraft\models\item\nautilus_shell` -> duplicate one of the numbered jsons, change its name to the custom model data number. Inside the json, change the value under `"textures"` to `"item/nautilus_shell/<custom model data number>"`.
 
-Now, either open the new model in Blockbench and paint it there, or go to `Armor Stand Scripting Resources [1.21.3]\assets\minecraft\textures\item\nautilus_shell` and duplicate one of the textures there, changing its name and repainting it.
+`\assets\minecraft\items` -> duplicate one of the numbered jsons, change its name to the custom model data number. Inside the json, change the model number.
+
+Now, either open the new model in Blockbench and paint it there, or go to `\assets\minecraft\textures\item\nautilus_shell` and duplicate one of the textures there, changing its name and repainting it.
 
 ## Lerps
 
