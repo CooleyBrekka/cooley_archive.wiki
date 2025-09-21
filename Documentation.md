@@ -48,6 +48,7 @@ Again, if you stored the UUID in `cooley:sample root.uuid`, make sure to only pa
 ## Keyframes and Timelines
 
 To animate your actors, you will need to add keyframes to their timelines. This is done using storage payloads.
+(Note that all of these functions should be run `as` the actor you wish to perform them.)
 Let's say we want the actor to raise their left arm (like winding up an attack).
 
 This command will create the base for our payload. It contains some metadata about the keyframe itself.
@@ -71,6 +72,19 @@ function cooley:interface/add_action {storage:"cooley:sample root.payload",timel
 ```
 - storage - the location of the payload
 - timeline - the timeline to append to. limb positions applied by timelines added later will override limb positions applied by timelines that are added earlier, **regardless of the timeline id**. This means that if you wish to have an animation in timeline 2 take precedence over an animation in timeline 1 when affecting the same limb, timeline 1 must be added first and timeline 2 after.
+
+Sometimes, it is useful to exit an action or an entire timeline early.\
+This command causes the currently playing action in timeline 0 to exit during the next update loop.
+```mcfunction
+function cooley:interface/stop_action_as {timeline:0}
+```
+- timeline - the timeline that the action was in
+
+This command deletes the currently playing action and all other actions in timeline 0. They do not activate exit functions.
+```mcfunction
+function cooley:interface/clear_timeline_as {timeline:0}
+```
+- timeline - the timeline to erase
 
 ## Finite State Machines
 
