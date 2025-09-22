@@ -61,10 +61,11 @@ data modify storage crass:sample root.payload set value {time:8,fsm:"none",lerp:
 
 This command will add a limb to our payload. The name of the limb must exactly match one of the limbs in Pose.
 ```mcfunction
-data modify storage crass:sample root.payload.LeftArm set value {values:[0f,-78f,-70f],type:"absolute"}
+data modify storage crass:sample root.payload.LeftArm set value {values:[0f,-78f,-70f],type:"absolute",dir:"nearest"}
 ```
 - values - the rotation components that limbs use. 
 - type - `"absolute"` or `"relative"`. absolute means that the values are the final rotation of the limb, relative means that the values are added to current rotation to determine final rotation. `"absolute"` by default
+- dir - `"nearest"` or `"specified"`. nearest means that the limb will pick the shortest path to get to the final position, specified means that the limb will interpolate between the old and new values as they are given. specified may have strange behavior when using values outside of [-359,359]. `"nearest"` by default
 
 This command will add the payload to the timeline.
 ```mcfunction
