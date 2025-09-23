@@ -103,7 +103,7 @@ Every action can have a finite state machine attached to it. This makes it easy 
 
 ## Other Interface
 
-- `function crass:interface/clear_all` deletes all actors and erases storage
+- `function crass:interface/clear_all` deletes all actors and erases storage. intended to fully reset the system out of any possible irreversible bugs
 - `function crass:interface/resource_enable` enables hand models. Requires the optional resource pack
 - `function crass:interface/resource_disable` disables hand models
 
