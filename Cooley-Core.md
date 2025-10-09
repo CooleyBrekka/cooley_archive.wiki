@@ -31,4 +31,9 @@ The datapack will not treat these scoreboards as existing because they are initi
 
 `function coco:storage/forloop {iter:0,max_iter:<N>,command:"<command to execute>",current:"<player and scoreboard like "@s co_temp_value">"}` executes the command N times. When the command is executed, the current iteration number is stored in the current scoreboard. Starts from 0 and ends at N-1.
 
+`function coco:storage/forloop_array {str:"<storage namespace>",path:"<storage path>",cmd:"<command to execute>"}` executes the command for each element in storage. Use macro `$(data)` inside the command to get the element. This function modifies the array during execution, so don't access it until the loop finishes. I am working on changing this.
+
+## Misc
+
+`/execute as <player> run loot replace <location> loot coco:head` places the player's head in that location. 
 
