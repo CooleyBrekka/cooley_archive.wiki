@@ -1,3 +1,10 @@
+## Dependencies
+
+```diff
+- Using Player Motion is required for this datapack to work! Get Player Motion here: 
+```
+https://github.com/MulverineX/player_motion
+
 ## Features
 
 Adds dash and double jump to survival and adventure mode players.
