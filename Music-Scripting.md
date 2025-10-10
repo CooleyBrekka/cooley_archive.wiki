@@ -2,6 +2,8 @@
 
 Pack that can handle simple music loops and changes in the Noteblock/Jukebox sound channel. Does not interact with biome music crossfade.
 
+For legal reasons I was unable to include sample music that was already in the datapack, I am working on providing a sample to test that the pack was installed correctly.
+
 ## Interface
 
 `function cmusic:interface/force {music:"<track name>"}` - forcefully end the currently playing track and start the selected one.
