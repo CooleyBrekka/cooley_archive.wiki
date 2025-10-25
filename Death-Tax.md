@@ -54,6 +54,8 @@ Effects listed higher are overridden by effects listed lower.
 4. Tax Evasion enchantment - `death_tax:tax_evasion`
 5. Vanishing enchantment - `minecraft:vanishing_curse`
 
+`death_tax/tags/item/sample_lists` contains a sample whitelist that ignores common resources in doomlite maps.
+
 ## Death Effects
 
 `death_tax/function/death.mcfunction` may be modified to add various other on-death effects.
