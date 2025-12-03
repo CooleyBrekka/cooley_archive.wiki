@@ -15,7 +15,7 @@ Execute the below functions as the target player.
 - pos - the final position of the camera. 
 - rot - the final rotation of the camera. MUST include the comma in the middle, sorry.
 - duration - the duration of the keyframe. `20` by default.
-- fsm - the finite state machine attached to the keyframe. (See Finite State Machines in Armor Stand Scripting)
+- fsm - the finite state machine attached to the keyframe. (See Finite State Machines in Armor Stand Scripting.) To add an external fsm location, modify `data\cccc\function\interface\fsm_packs.mcfunction`.
 - exit - when the keyframe should exit. `end` to have it exit when the duration elapses, `sequence` to have it exit when the duration elapses while there's another keyframe after, and `never` to have it only exit when forced to with a command. `end` by default.
 
 `function cccc:interface/push_keyframe` - add the keyframe to the player's timeline.
