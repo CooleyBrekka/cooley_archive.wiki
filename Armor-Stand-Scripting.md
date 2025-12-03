@@ -95,6 +95,8 @@ Every action can have a finite state machine attached to it. This makes it easy 
 - Every tick that the action is active, `function crass:public/fsm/<fsm>/tick` is run as the actor.
 - When the action exits, `function crass:public/fsm/<fsm>/exit` is run as the actor.
 
+- It is possible to add fsm locations in other datapacks. In `data\crass\function\interface\fsm_packs.mcfunction`, duplicate the function call line and modify the path. All fsm calls will now try to call fsm functions in that path as well.
+
 - The `#fsm_tick co_math` scoreboard contains the current tick of the action, in the range [1, maximum time].
 - The `#fsm_unlerped co_math` scoreboard contains the fraction of the action that has elapsed in the range [0, 10000].
 - The `#fsm_lerped co_math` scoreboard contains the fraction of the action elapsed in the range [0, 10000], but with the interpolation function applied. (Useful for measuring out exactly how far an attack swing has traveled, for example.)
