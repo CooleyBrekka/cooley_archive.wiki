@@ -109,15 +109,6 @@ Every action can have a state (like in a finite state machine) attached to it. T
 - `function crass:interface/resource_enable` enables hand models. Requires the optional resource pack
 - `function crass:interface/resource_disable` disables hand models
 
-Actions can be stopped early by using the following setup:
-```mcfunction
-data modify storage crass:sample root.uuid set from <the location where you're storing your actor's uuid>
-data modify storage crass:sample root.timeline set value <the timeline id of the action to stop>
-
-function crass:interface/stop_action_uuid with storage crass:sample root
-```
-During the next update step, the action will exit without ticking.
-
 ## Misc
 
 ## Player Heads
