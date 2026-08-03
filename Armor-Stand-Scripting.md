@@ -59,7 +59,7 @@ data modify storage crass:sample root.payload set value {time:8,fsm:"none",lerp:
 - fsm - the finite state machine that's attached to this animation. See Finite State Machines for information on scripting. `"none"` by default.
 - lerp - the interpolation algorithm used to smooth out the animation. See Lerps for a list. `"linear"` by default.
 
-This command will add a limb to our payload. The name of the limb must exactly match one of the limbs in Pose.
+This command will add a limb to our payload. The name of the limb must exactly match one of the limbs in Pose. (Head, Body, RightArm, LeftArm, RightLeg, LeftLeg)
 ```mcfunction
 data modify storage crass:sample root.payload.LeftArm set value {values:[0f,-78f,-70f],type:"absolute",dir:"nearest"}
 ```
@@ -89,7 +89,7 @@ function crass:interface/clear_timeline_as {timeline:0}
 
 ## Finite State Machines
 
-Every action can have a finite state machine attached to it. This makes it easy to create enemy movesets and other scripted events.
+Every action can have a state (like in a finite state machine) attached to it. This makes it easy to create enemy movesets and other scripted events.
 
 - When an action starts, `function crass:public/fsm/<fsm>/init` is run as the actor.
 - Every tick that the action is active, `function crass:public/fsm/<fsm>/tick` is run as the actor.
