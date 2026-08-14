@@ -59,6 +59,8 @@ data modify storage crass:sample root.payload set value {time:8,fsm:"none",lerp:
 - fsm - the finite state machine that's attached to this animation. See Finite State Machines for information on scripting. `"none"` by default.
 - lerp - the interpolation algorithm used to smooth out the animation. See Lerps for a list. `"linear"` by default.
 
+A common trick is to have the main AI action for a boss have a time of -1, and then add itself to the end of a sequence of actions while adding an attack. That way, it instantly goes away when the attack is added, and when the attack is done the main AI starts ticking again.
+
 This command will add a limb to our payload. The name of the limb must exactly match one of the limbs in Pose. (Head, Body, RightArm, LeftArm, RightLeg, LeftLeg)
 ```mcfunction
 data modify storage crass:sample root.payload.LeftArm set value {values:[0f,-78f,-70f],type:"absolute",dir:"nearest"}
