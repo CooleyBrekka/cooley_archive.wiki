@@ -10,7 +10,7 @@ The pack does not work in peaceful - it uses an invisible skeleton as the camera
 
 Execute the below functions as the target player.
 
-`data modify storage cccc:keyframe new set value {transition:"lerp",pos:"11.4 -55 7.1",rot:"-94, 53",duration:40}` - create the keyframe 
+`data modify storage cccc:keyframe new set value {transition:"lerp",pos:"11.4 -55 7.1",rot:"-94, 53",duration:40,exit:"end"}` - create the keyframe 
 - transition - `instant` to have the camera teleport and stay in a certain place for the duration. `lerp` to have the camera smoothly animate to the location. `lerp` by default.
 - pos - the final position of the camera. 
 - rot - the final rotation of the camera. MUST include the comma in the middle, sorry.
